@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { Navbar } from './components/Navbar';
-import { LoginPage, RegisterPage, InfoPage } from './pages';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navbar } from "./components/Navbar";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { PublicRoute } from "./components/PublicRoute";
+import { LoginPage, RegisterPage, InfoPage } from "./pages";
+import "./App.css";
 
 function App() {
   return (
@@ -13,9 +14,23 @@ function App() {
       {/* Contenido principal cambia según la ruta */}
       <main className="py-4">
         <Routes>
-          {/* Rutas públicas */}
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          {/* Rutas públicas: si ya está logueado → /info */}
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <LoginPage />
+              </PublicRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <PublicRoute>
+                <RegisterPage />
+              </PublicRoute>
+            }
+          />
 
           {/* Ruta protegida: necesita token */}
           <Route
@@ -34,4 +49,5 @@ function App() {
     </BrowserRouter>
   );
 }
-export default App
+
+export default App;
